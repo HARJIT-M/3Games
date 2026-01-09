@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Guess Number</title>
+  <style>
+    body { text-align:center; font-family:sans-serif; margin-top:50px; }
+    input { padding:5px; font-size:16px; }
+    button { padding:5px 15px; margin-left:5px; }
+  </style>
+</head>
+<body>
+
+<h2>Guess the Number (1–50)</h2>
+
+<input type="number" id="guess">
+<button onclick="check()">Guess</button>
+<p id="msg"></p>
+
+<script>
+let num=Math.floor(Math.random()*50)+1;
+
+function check(){
+  let g = Number(document.getElementById("guess").value);
+  let msg=document.getElementById("msg");
+  if(g===num) msg.textContent="Correct ";
+  else if(g<num) msg.textContent="Too Low ";
+  else msg.textContent="Too High ";
+}
+</script>
+
+</body>
+</html>

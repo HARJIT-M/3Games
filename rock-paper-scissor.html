@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rock Paper Scissors</title>
+  <style>
+    body { text-align:center; font-family:sans-serif; margin-top:40px; }
+    button { margin:10px; padding:10px 20px; font-size:18px; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+<h2>Rock Paper Scissors</h2>
+
+<button onclick="play('rock')">Rock</button>
+<button onclick="play('paper')">Paper</button>
+<button onclick="play('scissors')">Scissors</button>
+
+<p id="result"></p>
+
+<script>
+function play(user){
+  const cpu=["rock","paper","scissors"][Math.floor(Math.random()*3)];
+  const result=document.getElementById("result");
+
+  if(user===cpu) result.textContent="Draw!";
+  else if(
+    (user==="rock"&&cpu==="scissors")||
+    (user==="paper"&&cpu==="rock")||
+    (user==="scissors"&&cpu==="paper")
+  ) result.textContent=`You Win CPU chose ${cpu}`;
+  else result.textContent=`You Lose CPU chose ${cpu}`;
+}
+</script>
+
+</body>
+</html>
